@@ -89,6 +89,7 @@ The dashboard shares the login of the machine (`~/.config/twg`), so it needs no 
 | `max_agents:` | How many AI assistants may work on workitems at once. One by default. |
 | `projects:` | An allowlist: when keys are listed, the window offers only those Jira projects. Empty means every project the login can see. |
 | `allow_writes:` | `false` by default: nothing is posted to Jira. With `true`, "Do the work" also posts a comment and a worklog, and the two write tabs appear. |
+| `session_comment_footer:` | The closing line of the comment a started session leaves on its workitem. `{workspace_name}` is the dashboard's name from `core/config/style.yml`; `{project}`, `{workspace}` and `{session}` are the run's. Empty drops the line. |
 
 A folder overrides `default_project:` with a `.jira-project` file in its root that holds one
 project key.

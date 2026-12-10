@@ -21,3 +21,6 @@ max_agents:
 projects:
   label: Jira projects offered
   info: The projects the workitems window offers, as a list of keys (an allowlist). Empty offers every project the twg login can see, with the default project preselected. Edit the list in the Raw YAML tab.
+session_comment_footer:
+  label: Session comment, closing line
+  info: The last line of the comment a started session leaves on its workitem. {workspace_name} is the dashboard's name from style.yml; {project}, {workspace} and {session} are the run's. Empty drops the line.

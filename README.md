@@ -17,6 +17,10 @@ bash core/scripts/plugins.sh --install jira          # then: cd core/workspace-a
 bash core/scripts/plugins.sh --configure jira        # core/config/plugin.jira.settings.yml: site, account, default_project…
 ```
 
+A session started with "comment on the workitem" ticked leaves a comment that names the session and where to
+watch it. Its closing line is `session_comment_footer` in that file: `{workspace_name}` is the dashboard's name
+from `core/config/style.yml`, so a workspace signs with its own name; an empty value drops the line.
+
 On the host: `twg login --force` once (the dashboard shares `~/.config/twg`). `scripts/host-install.sh`
 installs twg and reports whether it is signed in; `plugins.sh --install` runs its `--check`.
 
