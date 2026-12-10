@@ -19,3 +19,8 @@ projects: []
 # Writing to Jira (comments, worklogs) stays off until explicitly enabled;
 # "Do the work" then also posts a PM-readable comment and a worklog.
 allow_writes: false
+
+# The last line of the comment a session leaves on its workitem when "comment on the workitem" is
+# ticked. {workspace_name} is the dashboard's name (workspace_name in core/config/style.yml);
+# {project}, {workspace} and {session} are the run's. Empty = no closing line.
+session_comment_footer: "_Started from the {workspace_name} dashboard. The session runs on that machine, not on claude.ai._"

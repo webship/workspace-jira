@@ -8,6 +8,7 @@ import path from 'path';
 import type { ActionContext, PluginApi } from '@webship.co/workspace-plugin-api';
 
 import type TwgT from './twg';
+import { sessionComment } from './comment';
 import type SessionsT from './sessions';
 
 /**
@@ -158,18 +159,9 @@ async function jira_task({ form, send, workspace }: ActionContext) {
       let posted = '';
       if (String(form.comment_session || '') === '1') {
         const where = `https://${hubDomain()}/terminal/${encodeURIComponent(started.session)}`;
-        // What is posted is written HERE, and is only the session's identity — never a transcript, an
-        // output or anything the agent said. The wording says where it runs, because a reader of the
-        // workitem is not necessarily at this machine.
-        const body = [
-          `🤖 Claude Code is working on this in **${src}** (${workspace}).`,
-          '',
-          `- session: \`${started.session}\``,
-          `- watch it: ${where}`,
-          ...(claudeId ? [`- resume the conversation on that machine: \`claude --resume ${claudeId}\``] : []),
-          '',
-          '_Started from the Webship Workspace dashboard. The session runs on that machine, not on claude.ai._',
-        ].join('\n');
+        // Only the session's identity: never a transcript, an output or anything the agent said. The
+        // closing line is the `session_comment_footer` setting.
+        const body = sessionComment(settings(), { session: started.session, where, claudeId, project: src, workspace });
         const r = await twg.postComment(jKey, body);
         posted = r.ok
           ? ' The session was commented on the workitem.'

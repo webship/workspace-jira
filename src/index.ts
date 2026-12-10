@@ -18,6 +18,7 @@ import twgFactory from './lib/twg';
 import sessionsFactory from './lib/sessions';
 import taskFactory from './lib/task';
 import workitemsFactory from './lib/workitems';
+import { sessionComment } from './lib/comment';
 
 const KEY_RE = /^[A-Z][A-Z0-9]+-[0-9]+$/;
 const PROJECT_RE = /^[A-Z][A-Z0-9]+$/;
@@ -115,15 +116,7 @@ export function register(api: PluginApi): void {
     if (String(form.comment_session || '') !== '1') return '';
     const where = `https://${hubDomain()}/terminal/${encodeURIComponent(session)}`;
     // Only the session's identity: never a transcript, an output, or anything the agent said.
-    const body = [
-      `🤖 Claude Code is working on this${project ? ` in **${project}** (${workspace})` : ''}.`,
-      '',
-      `- session: \`${session}\``,
-      `- watch it: ${where}`,
-      ...(claudeId ? [`- resume the conversation on that machine: \`claude --resume ${claudeId}\``] : []),
-      '',
-      '_Started from the Webship Workspace dashboard. The session runs on that machine, not on claude.ai._',
-    ].join('\n');
+    const body = sessionComment(settings(), { session, where, claudeId, project, workspace });
     const r = await twg.postComment(workKey, body);
     return r.ok
       ? `<div class="msg assistant">Commented on <strong>${esc(workKey)}</strong> that <code>${esc(session)}</code> is running.</div>`
