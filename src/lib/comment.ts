@@ -10,8 +10,14 @@ import path from 'path';
 export const DEFAULT_FOOTER =
   '_Started from the {workspace_name} dashboard. The session runs on that machine, not on claude.ai._';
 
+/** The config folder the core uses: WORKSPACE_CONFIG, else <WORKSPACE_ROOT>/core/config. */
+function defaultConfigDir(): string {
+  if (process.env.WORKSPACE_CONFIG) return process.env.WORKSPACE_CONFIG;
+  return process.env.WORKSPACE_ROOT ? path.join(process.env.WORKSPACE_ROOT, 'core', 'config') : '';
+}
+
 /** The dashboard's `workspace_name` from style.yml, or "Workspace" when there is none. */
-export function workspaceName(configDir: string = process.env.WORKSPACE_CONFIG || ''): string {
+export function workspaceName(configDir: string = defaultConfigDir()): string {
   if (!configDir) return 'Workspace';
   try {
     const m = fs.readFileSync(path.join(configDir, 'style.yml'), 'utf8').match(/^workspace_name:[ \t]*(.+?)[ \t]*$/m);
