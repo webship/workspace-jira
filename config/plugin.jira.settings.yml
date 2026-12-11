@@ -13,9 +13,19 @@ default_project: "CHANGE_ME"
 # Claude Code session working inside a site.
 max_agents: 1
 # Optional allowlist: when keys are listed, the tasks modal offers ONLY those
-# Jira projects. Empty = every project the twg login can see, with
-# default_project preselected.
+# Jira spaces (projects), of any key. Empty = every space the twg login can see,
+# with default_project preselected. An entry may also give the space a name of
+# your own, one string or one per language, shown instead of Jira's:
+#   projects:
+#     - ACME
+#     - key: OPS
+#       name: { en: Operations, ar: "العمليات" }
 projects: []
+# What one item and several are called in the dashboard: Jira's "workitem" by
+# default. One string, or one per language: item: { en: ticket, ar: "تذكرة" }.
+labels:
+  item: workitem
+  items: workitems
 # Writing to Jira (comments, worklogs) stays off until explicitly enabled;
 # "Do the work" then also posts a PM-readable comment and a worklog.
 allow_writes: false

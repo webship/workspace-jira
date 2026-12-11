@@ -87,7 +87,8 @@ The dashboard shares the login of the machine (`~/.config/twg`), so it needs no 
 | `account:` | Whose workitems the scope "My workitems" shows: a Jira email or account id. |
 | `default_project:` | The Jira project a folder works against when it has none of its own. Without it there is no JIRA menu. |
 | `max_agents:` | How many AI assistants may work on workitems at once. One by default. |
-| `projects:` | An allowlist: when keys are listed, the window offers only those Jira projects. Empty means every project the login can see. |
+| `projects:` | An allowlist: when keys are listed, the window offers only those Jira spaces (projects), of any key. An entry may be `{ key: OPS, name: Operations }`: the name, one string or one per language, is shown instead of Jira's. Empty means every space the login can see. |
+| `labels:` | What the items are called: `item:` and `items:`, Jira's "workitem" and "workitems" by default, one string or one per language (`{ en: ticket, ar: … }`). |
 | `allow_writes:` | `false` by default: nothing is posted to Jira. With `true`, "Do the work" also posts a comment and a worklog, and the two write tabs appear. |
 | `session_comment_footer:` | The closing line of the comment a started session leaves on its workitem. `{workspace_name}` is the dashboard's name from `core/config/style.yml`; `{project}`, `{workspace}` and `{session}` are the run's. Empty drops the line. |
 

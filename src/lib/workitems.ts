@@ -4,6 +4,7 @@
  *   /fragments/p/jira/workitem/<ws>/<project>/<KEY>[/<tab>]      one workitem, a tab per thing to do with it
  */
 
+import { spacesOf, spaceName, nounsOf, capital, tOf } from './spaces';
 import fs from 'fs';
 import path from 'path';
 import type { FragmentContext, PluginApi } from '@webship.co/workspace-plugin-api';
@@ -27,7 +28,7 @@ export default function workitems(api: PluginApi, twg: ReturnType<typeof TwgT>, 
       const asked = searchParams.get('tab') || '';
                 return send(tabModalHtml({
         id: 'workitem', title: wKey, subtitle: `${wWs}/${wName}`,
-        back: { label: 'Workitems', url: `${base}/list/${encodeURIComponent(wWs)}/${encodeURIComponent(wName)}` },
+        back: { label: capital(nounsOf((() => { try { return settings(); } catch (_) { return {}; } })(), tOf(api.lib)).items), url: `${base}/list/${encodeURIComponent(wWs)}/${encodeURIComponent(wName)}` },
         active: asked,
         groups: [
           { id: 'workitem', label: 'Workitem', tabs: [
@@ -109,10 +110,13 @@ export default function workitems(api: PluginApi, twg: ReturnType<typeof TwgT>, 
     if (!live) twg.warmJiraProjects();
     // jira.projects, when set, is the ALLOWLIST: only these projects are offered,
     // whatever twg can see. Empty or absent means everything twg can see.
-    const allowed: string[] = (Array.isArray(jiraCfg.projects) ? jiraCfg.projects : [])
-      .map((k) => String(k || '').trim().toUpperCase()).filter((k) => /^[A-Z][A-Z0-9]+$/.test(k));
+    // Each entry a key, or { key, name } with a name of the owner's, in each language (#59).
+    const spaces = spacesOf(jiraCfg);
+    const allowed: string[] = spaces.map((s) => s.key);
     const fallback = (allowed.length ? allowed : [String(jiraCfg.default_project || '').trim().toUpperCase()])
       .filter((k) => /^[A-Z][A-Z0-9]+$/.test(k)).map((k) => ({ key: k, name: '' }));
+    const tr = tOf(api.lib);
+    const words = nounsOf(jiraCfg, tr);
     // Nothing configured to fall back on (a fresh plugin file still says CHANGE_ME) and the cache is
     // cold: wait for twg this once rather than answer "no projects" to a machine that has them.
     if (!live && !fallback.length) live = await twg.jiraProjectList();
@@ -147,7 +151,7 @@ export default function workitems(api: PluginApi, twg: ReturnType<typeof TwgT>, 
       const resultsUrl = `${listBase}/results?project=${encodeURIComponent(jiraProject)}&scope=${encodeURIComponent(scope)}${text ? `&q=${encodeURIComponent(text)}` : ''}`;
                 return send(`
 <div class="editor-card">
-  <h3 class="uk-margin-small-bottom">${esc(jiraProject)} workitems — for ${esc(jWs)}/${esc(jName)}</h3>
+  <h3 class="uk-margin-small-bottom">${esc(jiraProject)} ${esc(words.items)} — ${esc(tr('for'))} <span translate="no">${esc(jWs)}/${esc(jName)}</span></h3>
   <p class="uk-text-meta">Open workitems from Jira, through the Teamwork Graph CLI. Analyze first;
     "Do the work" runs Claude Code inside the project and ends by commenting and logging on the workitem.</p>
   <form hx-get="${listBase}/results" hx-target="#jira-results" hx-swap="innerHTML" hx-sync="this:queue last"
@@ -155,7 +159,7 @@ export default function workitems(api: PluginApi, twg: ReturnType<typeof TwgT>, 
     <label class="uk-form-label">Jira project
       <select class="uk-select uk-margin-small-bottom" name="project" hx-get="${listBase}" hx-target="#editor-modal-body"
               hx-swap="innerHTML" hx-include="closest form" hx-trigger="change">
-        ${jiraChoices.map((c) => `<option value="${esc(c.key)}"${c.key === jiraProject ? ' selected' : ''}>${esc(c.key)}${c.name ? ` — ${esc(c.name)}` : ''}</option>`).join('')}
+        ${jiraChoices.map((c) => { const name = spaceName(c.key, c.name, spaces, tr); return `<option value="${esc(c.key)}"${c.key === jiraProject ? ' selected' : ''}>${esc(c.key)}${name ? ` — ${esc(name)}` : ''}</option>`; }).join('')}
       </select>
     </label>
     <p class="uk-text-meta">${ownKey === jiraProject
@@ -169,7 +173,7 @@ export default function workitems(api: PluginApi, twg: ReturnType<typeof TwgT>, 
       </select>
     </label>
     <input class="uk-input uk-margin-small-bottom" name="q" value="${esc(text)}" autocomplete="off" type="search" data-list-find="#jira-results"
-           placeholder="Filter by text, or jump to a key (WEBSHIP-1234)…" aria-label="Filter the workitems">
+           placeholder="Filter by text, or jump to a key (ACME-123)…" aria-label="Filter the workitems">
   </form>
   ${allowWrites ? '' : `<p class="uk-text-meta">Writing to Jira is off — "Do the work" fixes locally and posts nothing; comments and worklogs need <code>allow_writes: true</code> in plugin.jira.settings.yml.</p>`}
   <div id="jira-results" aria-live="polite" hx-get="${esc(resultsUrl)}" hx-trigger="load" hx-swap="innerHTML">
