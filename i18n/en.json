@@ -86,5 +86,8 @@
   "Workitem",
   "Writing to Jira is off — \"Do the work\" fixes locally and posts nothing; comments and worklogs need",
   "Writing to Jira is off (allow_writes in plugin.jira.settings.yml).",
-  "Writing to Jira is off (allow_writes in plugin.jira.settings.yml). Analyze, View and local work stay available."
+  "Writing to Jira is off (allow_writes in plugin.jira.settings.yml). Analyze, View and local work stay available.",
+  "for",
+  "{items} — get, analyze, work…",
+  "Workitems — get, analyze, work…"
 ]

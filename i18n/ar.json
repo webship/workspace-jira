@@ -86,5 +86,8 @@
   "Workitem": "عنصر العمل",
   "Writing to Jira is off — \"Do the work\" fixes locally and posts nothing; comments and worklogs need": "الكتابة إلى Jira معطّلة — \"أنجز العمل\" يصلح محليًا ولا ينشر شيئًا؛ التعليقات وسجلات العمل تحتاج إلى",
   "Writing to Jira is off (allow_writes in plugin.jira.settings.yml).": "الكتابة إلى Jira معطّلة (allow_writes في plugin.jira.settings.yml).",
-  "Writing to Jira is off (allow_writes in plugin.jira.settings.yml). Analyze, View and local work stay available.": "الكتابة إلى Jira معطّلة (allow_writes في plugin.jira.settings.yml). يبقى التحليل والعرض والعمل المحلي متاحًا."
+  "Writing to Jira is off (allow_writes in plugin.jira.settings.yml). Analyze, View and local work stay available.": "الكتابة إلى Jira معطّلة (allow_writes في plugin.jira.settings.yml). يبقى التحليل والعرض والعمل المحلي متاحًا.",
+  "for": "لـ",
+  "{items} — get, analyze, work…": "{items} — جلب، تحليل، عمل…",
+  "Workitems — get, analyze, work…": "عناصر العمل — جلب، تحليل، عمل…"
 }
