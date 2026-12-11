@@ -21,6 +21,12 @@ A session started with "comment on the workitem" ticked leaves a comment that na
 watch it. Its closing line is `session_comment_footer` in that file: `{workspace_name}` is the dashboard's name
 from `core/config/style.yml`, so a workspace signs with its own name; an empty value drops the line.
 
+Any Jira space works, whatever its key or name. `projects:` lists the spaces the window offers, each a key or
+`{ key: OPS, name: Operations }` with a name of your own (one string, or one per language: `{ en: Operations,
+ar: … }`), shown instead of Jira's. `labels:` names the items (`item: ticket`, `items: tickets`), Jira's
+"workitem" by default. On a dashboard in another language (Settings → `language:`), the plugin's own strings
+come from `i18n/<lang>.json`; Arabic ships.
+
 On the host: `twg login --force` once (the dashboard shares `~/.config/twg`). `scripts/host-install.sh`
 installs twg and reports whether it is signed in; `plugins.sh --install` runs its `--check`.
 
@@ -61,6 +67,8 @@ It also needs the AI folders its items are placed in (`needs`): `ai-agents`, `ai
 | `src/lib/sessions.ts` | The runs a workitem has had: noted when a screen starts, read back live or finished |
 | `src/lib/task.ts` | The actions: remember a project, and view / analyze / work / watch / comment / worklog with Claude Code |
 | `src/lib/workitems.ts` | The list and the modal, as fragments |
+| `src/lib/spaces.ts` | The spaces offered, the owner's names for them, and the words for the items |
+| `i18n/en.json`, `i18n/ar.json` | The plugin's strings: English (written by the core's `i18n-extract.mts --dir`) and Arabic |
 | `ddev/docker-compose.twg.yaml` | Mounts the host's `~/.local/bin` (twg follows updates) and `~/.config/twg` (the session) |
 | `config/plugin.jira.settings.yml` | The settings template |
 | `scripts/host-install.sh` | The host side: twg installed (sha256-verified), signed in |

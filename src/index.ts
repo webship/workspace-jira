@@ -12,6 +12,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { nounsOf, capital, tOf } from './lib/spaces';
 import type { FolderSetupContext, Form, PluginApi, RowContext } from '@webship.co/workspace-plugin-api';
 
 import twgFactory from './lib/twg';
@@ -43,6 +44,12 @@ export function register(api: PluginApi): void {
   const defaultProject = () => {
     const key = String(settings().default_project || '').trim();
     return /^[A-Za-z][A-Za-z0-9]+$/.test(key) ? key : '';
+  };
+  // The list's menu entry: Jira's word by default, the owner's own word (labels.items) when set (#59).
+  const menuEntry = () => {
+    const own = String(((settings().labels || {}) as Record<string, unknown>).items || '').trim();
+    return own ? tOf(api.lib)('{items} — get, analyze, work…', { items: capital(nounsOf(settings(), tOf(api.lib)).items) })
+      : 'Workitems — get, analyze, work…';
   };
   const keyLink = (key: string) => `${site()}/browse/${encodeURIComponent(key)}`;
 
@@ -82,7 +89,7 @@ export function register(api: PluginApi): void {
     return `<span class="act-with-status"><div class="uk-inline act-menu act-menu-jira">
         <button class="uk-button ${agents ? 'uk-button-primary' : 'uk-button-default'} uk-button-small" type="button" title="${agents ? `${agents} agent${agents > 1 ? 's' : ''} working on this project right now` : 'Jira workitems via the Teamwork Graph CLI'}"><span uk-icon="icon: check; ratio: .7"></span> JIRA${agents ? ` <span class="uk-badge">${agents}</span>` : ''} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>
         <div uk-dropdown="mode: click; pos: bottom-right"><ul class="uk-nav uk-dropdown-nav">
-          <li><a href hx-get="${base}/list/${encodeURIComponent(key)}/${encodeURIComponent(p)}" hx-target="#editor-modal-body" hx-swap="innerHTML"><span uk-icon="icon: list; ratio: .7"></span> Workitems — get, analyze, work…</a></li>
+          <li><a href hx-get="${base}/list/${encodeURIComponent(key)}/${encodeURIComponent(p)}" hx-target="#editor-modal-body" hx-swap="innerHTML"><span uk-icon="icon: list; ratio: .7"></span> ${esc(menuEntry())}</a></li>
           <li class="uk-nav-header">${esc(own || jiraProject)}</li>
         </ul></div>
       </div><span class="act-status uk-text-meta">${esc(caption)}</span></span>`;

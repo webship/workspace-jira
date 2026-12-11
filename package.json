@@ -22,7 +22,8 @@
     "scripts",
     "host-mounts.txt",
     "README.md",
-    "docs"
+    "docs",
+    "i18n"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -92,7 +93,10 @@
     },
     "features": [
       "features/jira.feature"
-    ]
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
   },
   "publishConfig": {
     "access": "public"
