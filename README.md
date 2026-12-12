@@ -79,3 +79,7 @@ It also needs the AI folders its items are placed in (`needs`): `ai-agents`, `ai
 | `ai/commands/jira-workitem.md` | The command `/jira-workitem` |
 | `ai/prompts/jira-open-workitems.md` | The prompt `jira-open-workitems` |
 | `tests/items.test.ts` | The shape of every item, and that it names nothing the plugin does not have |
+
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
