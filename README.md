@@ -1,5 +1,9 @@
 # @webship.co/workspace-jira
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-jira) · [GitHub](https://github.com/webship/workspace-jira) · [Issues](https://github.com/webship/workspace-jira/issues) · [Releases](https://github.com/webship/workspace-jira/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/jira) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Jira for the [Webship Workspace](https://github.com/webship/workspace) dashboard, over the Teamwork
 Graph CLI (`twg`): the **JIRA** menu on every site row, the workitems list (open, sprint, mine; a key
 jumps straight to it), the one-workitem modal (overview, analyze, do the work with Claude Code in a
@@ -7,15 +11,17 @@ screen session, runs and logs, comment and worklog when writes are on), the key 
 puts on its card, the New-folder option that files a workitem, live project options on the settings
 page, and the `twg` session mounted from the host into the dashboard container.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-jira
+bash core/scripts/plugins.sh --require @webship.co/workspace-jira
 bash core/scripts/plugins.sh --activate jira --with-needs
 bash core/scripts/plugins.sh --install jira          # then: cd core/workspace-app && ddev restart (the twg mount)
 bash core/scripts/plugins.sh --configure jira        # core/config/plugin.jira.settings.yml: site, account, default_project…
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require jira --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 A session started with "comment on the workitem" ticked leaves a comment that names the session and where to
 watch it. Its closing line is `session_comment_footer` in that file: `{workspace_name}` is the dashboard's name
